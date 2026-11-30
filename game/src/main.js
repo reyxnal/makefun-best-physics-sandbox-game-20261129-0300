@@ -4,7 +4,7 @@ import { buatDuniaFisika, jalankanLangkahFisika, pusatBenda, sudutBenda, ledakka
 import { spawnBagian, sambungkanDuaBenda, hapusBendaDariDunia, bendaDiTitik, aturUlangNomorBenda, ALAT_SPAWN, ALAT_SAMBUNG } from './parts.js';
 import { buatKeadaanBangun, posisiGhostTersnap, putarGhost, alatAdalahSambungan } from './build.js';
 import { gambarSatuBingkai, buatEfekLayar, perbaruiEfek, semprotkanDebu, semprotkanPercik, tampilkanTeksGaya, tampilkanBanner, LEBAR_TOOLBAR, LEBAR_LAYAR, TINGGI_LAYAR } from './render.js';
-import { DAFTAR_KONTRAK, siapkanMedanKontrak, periksaKemenanganKontrak, hitungSkorKontrak, kontrakDariId } from './contracts.js';
+import { DAFTAR_KONTRAK, siapkanMedanKontrak, periksaKemenanganKontrak, rincianSkorKontrak, kontrakDariId } from './contracts.js';
 import { buatMesinAudio, mainkanGedebuk, mainkanLetup, mainkanPatahan, mainkanRoket, mainkanSukses, mainkanKlik } from './audio.js';
 import { siapkanShotDariQuery } from './shots.js';
 
@@ -21,6 +21,7 @@ const keadaan = {
   layarJudul: true,
   kontrakId: 'jembatan',
   skor: 0,
+  rincianSkorTerakhir: null,
   langkahJalan: 0,
   menang: false,
   tahanMenara: 0,
@@ -36,6 +37,7 @@ function aturUlangArena(kontrakId) {
   keadaan.mode = 'bangun';
   keadaan.jeda = false;
   keadaan.menang = false;
+  keadaan.rincianSkorTerakhir = null;
   keadaan.langkahJalan = 0;
   keadaan.tahanMenara = 0;
   keadaan.bangun.bendaTerpilihSambung = null;
@@ -209,7 +211,8 @@ function perbaruiSatuBingkai() {
       const hasil = periksaKemenanganKontrak(keadaan, LEBAR_LAYAR, TINGGI_LAYAR);
       if (hasil && hasil.menang) {
         keadaan.menang = true;
-        keadaan.skor += hitungSkorKontrak(keadaan, hasil.skor);
+        keadaan.rincianSkorTerakhir = rincianSkorKontrak(keadaan, hasil.skor);
+        keadaan.skor += keadaan.rincianSkorTerakhir.total;
         tampilkanBanner(keadaan.efek, hasil.pesan, `Contract complete · Score ${keadaan.skor} · Press C for the next contract`);
         mainkanSukses(keadaan.audio);
       }

@@ -4,7 +4,7 @@
 
 import { spawnBagian, sambungkanDuaBenda } from './parts.js';
 import { jalankanLangkahFisika, pusatBenda, buatConstraint, tambahConstraintKeDunia, ledakkanDiTitik } from './physics.js';
-import { siapkanMedanKontrak } from './contracts.js';
+import { siapkanMedanKontrak, rincianSkorKontrak } from './contracts.js';
 import { semprotkanDebu, semprotkanPercik, semprotkanKonfeti, tampilkanTeksGaya, tampilkanBanner } from './render.js';
 
 export function buatRngDeterministik(seed) {
@@ -120,6 +120,19 @@ function daftarBendaKendaraan(kendaraan) {
   ];
 }
 
+function bangunDerekTali(dunia, menaraAtas, atapMenara) {
+  const tiang = spawnBagian(dunia, 'papan', 455, 612, Math.PI / 2, 'baja');
+  const jib = spawnBagian(dunia, 'papan', 472, 545, -0.06, 'baja');
+  const penyangga = spawnBagian(dunia, 'papan', 455, 578, 0.72, 'baja');
+  sambungRigidDuaBenda(dunia, menaraAtas, tiang);
+  sambungRigidDuaBenda(dunia, atapMenara, tiang);
+  sambungRigidDuaBenda(dunia, tiang, jib);
+  sambungRigidDuaBenda(dunia, penyangga, jib);
+  const beban = spawnBagian(dunia, 'peti', 500, 625, 0.08, 'kayu');
+  sambungkanDuaBenda(dunia, jib, beban, 'tali');
+  return { tiang, jib, penyangga, beban };
+}
+
 export function siapkanShotCover(keadaan) {
   keadaan.kontrakId = 'jembatan';
   keadaan.mode = 'jalan';
@@ -137,6 +150,7 @@ export function siapkanShotCover(keadaan) {
   sambungRigidDuaBenda(keadaan.dunia, menara2, menara3);
   sambungRigidDuaBenda(keadaan.dunia, menara3, atapMenara);
   sambungRigidDuaBenda(keadaan.dunia, atapMenara, kacaMenara);
+  bangunDerekTali(keadaan.dunia, menara3, atapMenara);
 
   const rangkaSeberang = spawnBagian(keadaan.dunia, 'papan', 590, 668, 0, 'kayu');
   const rodaSeberangKiri = spawnBagian(keadaan.dunia, 'roda', 552, 694, 0, 'kayu');
@@ -163,8 +177,8 @@ export function siapkanShotCover(keadaan) {
   jalankanLangkahShot(keadaan, 5);
 
   keadaan.skor = 850;
-  tampilkanBanner(keadaan.efek, 'BRIDGE THE GORGE', 'Rocket vehicle crossing — deliver the payload to the green zone!');
-  tampilkanTeksGaya(keadaan.efek, 'FLYING!', 920, 420, '#ffd23e');
+  tampilkanBanner(keadaan.efek, 'BRIDGE THE GORGE', 'Rocket truck, bridge crew and crane lift — deliver the payload!');
+  tampilkanTeksGaya(keadaan.efek, 'FLYING!', 930, 455, '#ffd23e');
   semprotkanPercik(keadaan.efek, 480, 430, 18, buatRngDeterministik(7));
   semprotkanDebu(keadaan.efek, 615, 718, 4, buatRngDeterministik(9));
 }
@@ -173,7 +187,7 @@ export function siapkanShotCollapse(keadaan) {
   keadaan.kontrakId = 'runtuh';
   keadaan.mode = 'jalan';
   keadaan.layarJudul = false;
-  keadaan.kameraShot = { skala: 1.5, pusatX: 840, pusatY: 580, x: 730, y: 500 };
+  keadaan.kameraShot = { skala: 1.5, pusatX: 840, pusatY: 580, x: 700, y: 500 };
   siapkanMedanKontrak(keadaan.dunia, 'runtuh', 1280, 800);
 
   const kolomKiri = [];
@@ -258,10 +272,11 @@ export function siapkanShotBuild(keadaan) {
   spawnBagian(keadaan.dunia, 'papan', 860, 700, -0.3, 'baja');
   spawnBagian(keadaan.dunia, 'bom', 945, 713, 0, 'baja');
 
-  keadaan.bangun.alatAktif = 'roda';
+  keadaan.bangun.alatAktif = 'tali';
   keadaan.bangun.materialAktif = 'baja';
-  keadaan.bangun.mouseX = 600;
-  keadaan.bangun.mouseY = 638;
+  keadaan.bangun.bendaTerpilihSambung = muatan || peti;
+  keadaan.bangun.mouseX = 730;
+  keadaan.bangun.mouseY = 492;
   keadaan.bangun.mouseDiDalam = true;
   keadaan.bangun.sudutGhost = 0;
   keadaan.skor = 0;
@@ -282,9 +297,10 @@ export function siapkanShotResult(keadaan) {
 
   jalankanLangkahShot(keadaan, 5);
 
-  keadaan.skor = 1750;
+  keadaan.rincianSkorTerakhir = rincianSkorKontrak(keadaan, 1000);
+  keadaan.skor = keadaan.rincianSkorTerakhir.total;
   keadaan.menang = true;
-  tampilkanBanner(keadaan.efek, 'PAYLOAD DELIVERED!', 'Contract complete · Score 1750 · Press C for the next contract');
+  tampilkanBanner(keadaan.efek, 'PAYLOAD DELIVERED!', `Contract complete · Score ${keadaan.skor} · Press C for the next contract`);
   tampilkanTeksGaya(keadaan.efek, 'PAYLOAD DELIVERED!', 1000, 520, '#7dff9a');
   semprotkanKonfeti(keadaan.efek, 1030, 635, 60, buatRngDeterministik(17));
   semprotkanKonfeti(keadaan.efek, 930, 610, 35, buatRngDeterministik(31));
