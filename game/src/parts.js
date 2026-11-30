@@ -3,27 +3,27 @@
 import { buatPartikel, buatConstraint, tambahPartikelKeDunia, tambahConstraintKeDunia } from './physics.js';
 
 export const MATERIAL = {
-  kayu: { nama: 'Kayu', warna: '#b5772e', warnaGelap: '#7c4a18', warnaTerang: '#d99a4a', ambangPatah: 0.30, massa: 1 },
-  baja: { nama: 'Baja', warna: '#7d8aa0', warnaGelap: '#47536a', warnaTerang: '#b9c6da', ambangPatah: 0.62, massa: 2.2 },
-  kaca: { nama: 'Kaca', warna: '#9fd8e8', warnaGelap: '#4d93ad', warnaTerang: '#dff6ff', ambangPatah: 0.14, massa: 0.7 },
+  kayu: { nama: 'Wood', warna: '#b5772e', warnaGelap: '#7c4a18', warnaTerang: '#d99a4a', ambangPatah: 0.30, massa: 1 },
+  baja: { nama: 'Steel', warna: '#7d8aa0', warnaGelap: '#47536a', warnaTerang: '#b9c6da', ambangPatah: 0.62, massa: 2.2 },
+  kaca: { nama: 'Glass', warna: '#9fd8e8', warnaGelap: '#4d93ad', warnaTerang: '#dff6ff', ambangPatah: 0.14, massa: 0.7 },
 };
 
 export const ALAT_SPAWN = [
-  { id: 'papan', nama: 'Papan', tombol: '1' },
-  { id: 'peti', nama: 'Peti', tombol: '2' },
-  { id: 'roda', nama: 'Roda', tombol: '3' },
-  { id: 'roket', nama: 'Roket', tombol: '4' },
-  { id: 'balon', nama: 'Balon', tombol: '5' },
-  { id: 'bom', nama: 'Bom', tombol: '6' },
-  { id: 'pegas', nama: 'Pegas', tombol: '7' },
-  { id: 'muatan', nama: 'Muatan', tombol: '8' },
+  { id: 'papan', nama: 'Plank', tombol: '1' },
+  { id: 'peti', nama: 'Crate', tombol: '2' },
+  { id: 'roda', nama: 'Wheel', tombol: '3' },
+  { id: 'roket', nama: 'Rocket', tombol: '4' },
+  { id: 'balon', nama: 'Balloon', tombol: '5' },
+  { id: 'bom', nama: 'Bomb', tombol: '6' },
+  { id: 'pegas', nama: 'Spring', tombol: '7' },
+  { id: 'muatan', nama: 'Payload', tombol: '8' },
 ];
 
 export const ALAT_SAMBUNG = [
-  { id: 'tali', nama: 'Tali', tombol: 'Q' },
-  { id: 'pegasSambung', nama: 'Pegas', tombol: 'W' },
-  { id: 'las', nama: 'Las', tombol: 'E' },
-  { id: 'hapus', nama: 'Hapus', tombol: 'X' },
+  { id: 'tali', nama: 'Rope', tombol: 'Q' },
+  { id: 'pegasSambung', nama: 'Spring', tombol: 'W' },
+  { id: 'las', nama: 'Weld', tombol: 'E' },
+  { id: 'hapus', nama: 'Delete', tombol: 'X' },
 ];
 
 let nomorBendaBerikutnya = 1;

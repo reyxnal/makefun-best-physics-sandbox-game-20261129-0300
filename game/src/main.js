@@ -60,10 +60,10 @@ function alihkanModeJalan() {
   if (keadaan.mode === 'bangun') {
     keadaan.mode = 'jalan';
     keadaan.jeda = false;
-    tampilkanTeksGaya(keadaan.efek, 'JALAN!', 720, 200, '#7dff9a');
+    tampilkanTeksGaya(keadaan.efek, 'RUN!', 720, 200, '#7dff9a');
   } else {
     keadaan.mode = 'bangun';
-    tampilkanTeksGaya(keadaan.efek, 'BANGUN', 720, 200, '#ffd23e');
+    tampilkanTeksGaya(keadaan.efek, 'BUILD', 720, 200, '#ffd23e');
   }
   mainkanKlik(keadaan.audio);
 }
@@ -121,11 +121,11 @@ function tanganiKlikArena(x, y) {
     if (!keadaan.bangun.bendaTerpilihSambung) {
       keadaan.bangun.bendaTerpilihSambung = benda;
       const pusat = pusatBenda(benda);
-      tampilkanTeksGaya(keadaan.efek, 'PILIH SATU LAGI', pusat.x, pusat.y - 40, '#ffffff');
+      tampilkanTeksGaya(keadaan.efek, 'PICK ONE MORE', pusat.x, pusat.y - 40, '#ffffff');
     } else {
       const sambungan = sambungkanDuaBenda(keadaan.dunia, keadaan.bangun.bendaTerpilihSambung, benda, alat);
       if (sambungan) {
-        tampilkanTeksGaya(keadaan.efek, 'TERSAMBUNG!', x, y - 30, '#7dff9a');
+        tampilkanTeksGaya(keadaan.efek, 'LINKED!', x, y - 30, '#7dff9a');
         mainkanKlik(keadaan.audio);
       }
       keadaan.bangun.bendaTerpilihSambung = null;
@@ -168,7 +168,7 @@ function terapkanGayaBagianAktif() {
         hapusBendaDariDunia(keadaan.dunia, benda);
         semprotkanPercik(keadaan.efek, pusat.x, pusat.y, 30);
         semprotkanDebu(keadaan.efek, pusat.x, pusat.y, 18);
-        tampilkanTeksGaya(keadaan.efek, 'DUAR!', pusat.x, pusat.y - 40, '#ff8c2e');
+        tampilkanTeksGaya(keadaan.efek, 'BOOM!', pusat.x, pusat.y - 40, '#ff8c2e');
         keadaan.efek.guncang = 12;
         mainkanLetup(keadaan.audio);
       }
@@ -180,7 +180,7 @@ function terapkanGayaBagianAktif() {
         const pusatLain = pusatBenda(lain);
         if (Math.abs(pusatLain.x - pusatPegas.x) < 52 && pusatLain.y > pusatPegas.y - 46 && pusatLain.y < pusatPegas.y + 6) {
           for (const p of lain.partikel) beriImpulsKePartikel(p, 0, -190);
-          tampilkanTeksGaya(keadaan.efek, 'MELUNCUR!', pusatPegas.x, pusatPegas.y - 44, '#ffd23e');
+          tampilkanTeksGaya(keadaan.efek, 'LAUNCH!', pusatPegas.x, pusatPegas.y - 44, '#ffd23e');
           mainkanGedebuk(keadaan.audio);
         }
       }
@@ -192,7 +192,7 @@ function tanganiKejadianFisika() {
   for (const kejadian of keadaan.dunia.kejadian) {
     if (kejadian.jenis === 'patah') {
       semprotkanPercik(keadaan.efek, kejadian.x, kejadian.y, 10);
-      tampilkanTeksGaya(keadaan.efek, 'PATAH!', kejadian.x, kejadian.y - 24, '#ff6b6b');
+      tampilkanTeksGaya(keadaan.efek, 'SNAP!', kejadian.x, kejadian.y - 24, '#ff6b6b');
       keadaan.efek.guncang = Math.max(keadaan.efek.guncang, 4);
       mainkanPatahan(keadaan.audio);
     }
@@ -210,7 +210,7 @@ function perbaruiSatuBingkai() {
       if (hasil && hasil.menang) {
         keadaan.menang = true;
         keadaan.skor += hitungSkorKontrak(keadaan, hasil.skor);
-        tampilkanBanner(keadaan.efek, hasil.pesan, `Kontrak selesai · Skor ${keadaan.skor} · Tekan C untuk kontrak berikut`);
+        tampilkanBanner(keadaan.efek, hasil.pesan, `Contract complete · Score ${keadaan.skor} · Press C for the next contract`);
         mainkanSukses(keadaan.audio);
       }
     }

@@ -38,9 +38,9 @@ export function alatAdalahSambungan(alatId) {
 
 export function namaAlatAktif(bangun) {
   const nama = {
-    papan: 'Papan', peti: 'Peti', roda: 'Roda', roket: 'Roket', balon: 'Balon',
-    bom: 'Bom', pegas: 'Pegas', muatan: 'Muatan',
-    tali: 'Tali', pegasSambung: 'Pegas sambung', las: 'Las', hapus: 'Hapus',
+    papan: 'Plank', peti: 'Crate', roda: 'Wheel', roket: 'Rocket', balon: 'Balloon',
+    bom: 'Bomb', pegas: 'Spring', muatan: 'Payload',
+    tali: 'Rope', pegasSambung: 'Spring link', las: 'Weld', hapus: 'Delete',
   };
   return nama[bangun.alatAktif] || bangun.alatAktif;
 }

@@ -4,13 +4,13 @@ import { pusatBenda } from './physics.js';
 import { spawnPeti, spawnMuatan } from './parts.js';
 
 export const DAFTAR_KONTRAK = [
-  { id: 'bebas', nama: 'Main Bebas', petunjuk: 'Bangun apa saja. Tanpa batas, tanpa skor.' },
-  { id: 'jembatan', nama: 'Jembatan Jurang', petunjuk: 'Antar MUATAN menyeberangi jurang ke zona hijau.' },
-  { id: 'antar', nama: 'Antar Muatan', petunjuk: 'Bawa MUATAN ke zona hijau di seberang bukit.' },
-  { id: 'menara', nama: 'Menara Tertinggi', petunjuk: 'Tumpuk benda melewati garis kuning dan tahan 2 detik.' },
-  { id: 'runtuh', nama: 'Runtuhkan Target', petunjuk: 'Robohkan menara target berbendera merah.' },
-  { id: 'tanjakan', nama: 'Tanjakan Kendaraan', petunjuk: 'Bawa RODA apa pun ke zona hijau di puncak tanjakan.' },
-  { id: 'angkat', nama: 'Angkat Penyelamatan', petunjuk: 'Angkat MUATAN melewati garis kuning penyelamatan.' },
+  { id: 'bebas', nama: 'Free Build', petunjuk: 'Build anything. No limits, no score.' },
+  { id: 'jembatan', nama: 'Bridge the Gorge', petunjuk: 'Carry the PAYLOAD across the gorge to the green zone.' },
+  { id: 'antar', nama: 'Deliver the Payload', petunjuk: 'Bring the PAYLOAD to the green zone past the hill.' },
+  { id: 'menara', nama: 'Tallest Tower', petunjuk: 'Stack parts past the yellow line and hold for 2 seconds.' },
+  { id: 'runtuh', nama: 'Demolish the Target', petunjuk: 'Knock down the red-flag target tower.' },
+  { id: 'tanjakan', nama: 'Ramp Climb', petunjuk: 'Bring any WHEEL to the green zone at the top of the ramp.' },
+  { id: 'angkat', nama: 'Rescue Lift', petunjuk: 'Lift the PAYLOAD past the yellow rescue line.' },
 ];
 
 export function kontrakDariId(id) {
@@ -57,13 +57,13 @@ export function zonaTargetKontrak(kontrakId, lebar, tinggi) {
   const dasar = tinggi - 70;
   if (kontrakId === 'jembatan') return { x: 980, y: dasar - 90, w: 150, h: 90, label: 'TARGET' };
   if (kontrakId === 'antar') return { x: 980, y: dasar - 90, w: 150, h: 90, label: 'TARGET' };
-  if (kontrakId === 'tanjakan') return { x: 930, y: dasar - 270, w: 180, h: 90, label: 'PUNCAK' };
+  if (kontrakId === 'tanjakan') return { x: 930, y: dasar - 270, w: 180, h: 90, label: 'SUMMIT' };
   return null;
 }
 
 export function garisTujuanKontrak(kontrakId, tinggi) {
-  if (kontrakId === 'menara') return { y: 300, label: 'GARIS MENARA' };
-  if (kontrakId === 'angkat') return { y: 330, label: 'GARIS SELAMAT' };
+  if (kontrakId === 'menara') return { y: 300, label: 'TOWER LINE' };
+  if (kontrakId === 'angkat') return { y: 330, label: 'RESCUE LINE' };
   return null;
 }
 
@@ -80,7 +80,7 @@ export function periksaKemenanganKontrak(keadaan, lebar, tinggi) {
     for (const benda of dunia.benda) {
       if (!benda.muatan) continue;
       const pusat = pusatBenda(benda);
-      if (titikDiZona(pusat.x, pusat.y, zona)) return { menang: true, pesan: 'MUATAN TIBA!', skor: 1000 };
+      if (titikDiZona(pusat.x, pusat.y, zona)) return { menang: true, pesan: 'PAYLOAD DELIVERED!', skor: 1000 };
     }
   }
   if (kontrakId === 'menara') {
@@ -89,7 +89,7 @@ export function periksaKemenanganKontrak(keadaan, lebar, tinggi) {
       for (const p of benda.partikel) {
         if (p.y < garis.y) {
           keadaan.tahanMenara = (keadaan.tahanMenara || 0) + 1;
-          if (keadaan.tahanMenara >= 120) return { menang: true, pesan: 'MENARA BERDIRI!', skor: 1200 };
+          if (keadaan.tahanMenara >= 120) return { menang: true, pesan: 'TOWER STANDS!', skor: 1200 };
           return null;
         }
       }
@@ -103,20 +103,20 @@ export function periksaKemenanganKontrak(keadaan, lebar, tinggi) {
       const pusat = pusatBenda(benda);
       if (pusat.x > 700) tertinggi = Math.min(tertinggi, pusat.y);
     }
-    if (tertinggi > tinggi - 190) return { menang: true, pesan: 'TARGET RUNTUH!', skor: 900 };
+    if (tertinggi > tinggi - 190) return { menang: true, pesan: 'TARGET DEMOLISHED!', skor: 900 };
   }
   if (kontrakId === 'tanjakan') {
     for (const benda of dunia.benda) {
       if (benda.jenis !== 'roda') continue;
       const pusat = pusatBenda(benda);
-      if (titikDiZona(pusat.x, pusat.y, zona)) return { menang: true, pesan: 'SAMPAI PUNCAK!', skor: 1100 };
+      if (titikDiZona(pusat.x, pusat.y, zona)) return { menang: true, pesan: 'SUMMIT REACHED!', skor: 1100 };
     }
   }
   if (kontrakId === 'angkat') {
     for (const benda of dunia.benda) {
       if (!benda.muatan) continue;
       const pusat = pusatBenda(benda);
-      if (pusat.y < garis.y) return { menang: true, pesan: 'PENYELAMATAN BERHASIL!', skor: 1300 };
+      if (pusat.y < garis.y) return { menang: true, pesan: 'RESCUE COMPLETE!', skor: 1300 };
     }
   }
   return null;
